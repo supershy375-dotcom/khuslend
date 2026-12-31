@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Something for you 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:radial-gradient(circle at 50% 35%,#24103c,#050308 70%);color:#eee4ff;font-family:Comfortaa,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+section{display:none;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 22px;position:relative;z-index:1}
+section.on{display:flex;animation:in .7s ease}
+@keyframes in{from{opacity:0;transform:scale(.94)}}
+h1{font-size:clamp(26px,7.5vw,38px);line-height:1.4}
+button{font:700 17px Comfortaa,system-ui;border:1px solid #b58cff;border-radius:40px;padding:14px 36px;background:#8a4fe0;color:#fff;box-shadow:0 0 24px #8a4fe088}
+button:active{transform:scale(.95)}
+button.ghost{background:none;box-shadow:none}
+input{font:700 28px Comfortaa,system-ui;width:210px;text-align:center;letter-spacing:8px;padding:12px;border-radius:20px;border:2px solid #8a4fe0;background:#120a20;color:#fff}
+.big{font-size:80px;animation:float 2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+#gift{font-size:130px;background:none;border:0;box-shadow:none;padding:0}
+svg{width:min(100%,440px);height:58dvh}
+.stem{stroke:#2f5a3c;stroke-width:5;fill:none;stroke-dasharray:500;stroke-dashoffset:500}
+.on .stem{animation:draw 1.5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.petal{transform:scale(0);transform-origin:0 0}
+.on .petal{animation:bloom 1.6s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes bloom{from{transform:scale(0) rotate(-50deg)}to{transform:scale(1) rotate(0)}}
+#paper{width:100%;max-width:380px;background:#f3ecff;color:#2b1248;border-radius:18px;padding:30px 24px;font:500 24px/1.5 Caveat,cursive;text-align:left;white-space:pre-wrap;box-shadow:0 0 50px #8a4fe077}
+.fall{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110dvh) rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<section id="s1" class="on">
+  <div class="big">🌷</div>
+  <h1>Are you Khuslen?</h1>
+  <button id="yes">Yes, it’s me 💜</button>
+  <button class="ghost" id="no">No</button>
+</section>
+
+<section id="s2">
+  <div class="big">🔐</div>
+  <h1><span lang="en">When was the princess of the world born? 👑</span></h1>
+  <p id="hint">4 digits (month, day)</p>
+  <input id="pass" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Password">
+  <button id="login">Enter</button>
+</section>
+
+<section id="s3">
+  <h1>You’ve got a gift!</h1>
+  <button id="gift" aria-label="Open the gift">🎁</button>
+  <p>Tap to open</p>
+</section>
+
+<section id="s4">
+  <svg id="art" viewBox="0 0 400 460" role="img" aria-label="Purple lilies"></svg>
+  <h1 lang="en">You are more beautiful than these flowers 💜</h1>
+  <button id="read">Read the letter 💌</button>
+</section>
+
+<section id="s5">
+  <div id="paper"></div>
+</section>
+
+<script>
+// ========== ЗАХИАГАА ЭНД БИЧНЭ ==========
+const LETTER = `Saina uu ene web uugn mash goy zahia bolj ochih yostoi baisanch bi ugj chadsanguee nmg uuchlaarei ene onii ontsgui huu badmaad uwliin uwgun hamgiin ontsgoi belgiig ugjee. Ene jiliin hamgiin nandin ontsgoi huurhun husej bsn beleg chi min yumshuu bi chinii sergelen nudend chin hairtai unert chin hairtai tevreltend chin hairtai unselted chin hairtai ineedend chin ene hurtel baisan buh muchduu hairtai. Sayhanl taniltsaj bsn umshig hernee tsag udur minut bolgono mash ih sanaj uguilj yu hiij bga bol hooloo idsen bolow uu daarj baigaa bolow uu geed zunduu boddog sandag boljeeeeeeeeeeee nadad bolomj olgoj namaig urgelj oilgoj hairladagt bayrlaa umnun hezee ch uuriiguu hund ingej dasaj durlaj haramlaj hamgiin buhnere hairlaj uuriiguu oilghoo baitlaa gunzgii durlan gej bodsonguiee. Oilgoh uil yuvts udaan baisanch bi chmg gej songsoon chi l minii haisan hariult hamgiin nandin asuult min bolsoon HAIRTAISHUU KHUSLEEN HAIRTAIIII HAIRTAIII HAIRTAIIIII 2026 OND EHELSEN TUUHIIG 2226 OND NADTAI AZ JARGALTAIGAAR TUGSGUUCH 💜 HAMGIIN NANDIN JARGALTAI MUCH BUREE CHAMTAI BUTEEMEER BAINNNNNNNNN SHINE JILIIN MEND HAIRTAISHUU 💜          HUNDETGESEN:bUNNY `;
+const PASSWORD = "1007"; // гүнжийн төрсөн өдөр (сар, өдөр)
+// ========================================
+
+const $ = id => document.getElementById(id);
+const go = id => {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("on"));
+  $(id).classList.add("on");
+  scrollTo(0, 0);
+};
+
+function rain(n){
+  for (let i = 0; i < n; i++){
+    const e = document.createElement("span");
+    e.className = "fall";
+    e.textContent = ["💜","✨","🌸"][i % 3];
+    e.style.left = Math.random()*95 + "vw";
+    e.style.animationDuration = 3 + Math.random()*4 + "s";
+    e.style.animationDelay = Math.random()*2 + "s";
+    e.onanimationend = () => e.remove();
+    document.body.append(e);
+  }
+}
+
+$("yes").onclick = () => go("s2");
+$("no").onclick = () => $("no").textContent = "Then this isn’t for you 🙈";
+
+function login(){
+  if ($("pass").value === PASSWORD){ rain(25); go("s3"); return; }
+  $("hint").textContent = "Wrong, try again 🥺";
+  $("pass").value = "";
+  $("pass").classList.remove("shake");
+  void $("pass").offsetWidth;
+  $("pass").classList.add("shake");
+}
+$("login").onclick = login;
+$("pass").onkeydown = e => { if (e.key === "Enter") login(); };
+
+// Сараана цэцэг зурах
+function lily(x, y, size, delay){
+  let p = "";
+  for (let i = 0; i < 6; i++){
+    const inner = i % 2;
+    p += `<g transform="rotate(${i*60 + (inner ? 4 : -4)}) scale(${size*(inner ? .88 : 1)})">
+      <g class="petal" style="animation-delay:${delay + i*.1}s">
+        <path d="M0 0C-38-28-34-72 0-108C34-72 38-28 0 0Z" fill="url(#g)" stroke="#c9a6ff" stroke-width="1"/>
+        <path d="M0-6Q4-55 0-96M0-20L-13-55M0-20L13-55" fill="none" stroke="#3b136b" stroke-width="1.5"/>
+      </g></g>`;
+  }
+  for (let i = 0; i < 6; i++){
+    p += `<g transform="rotate(${i*60+30}) scale(${size})"><g class="petal" style="animation-delay:${delay+.8}s">
+      <path d="M0 0Q10-25 3-48" fill="none" stroke="#e8dcff" stroke-width="2"/>
+      <ellipse cx="3" cy="-50" rx="3" ry="6" fill="#a4471f"/></g></g>`;
+  }
+  return `<g transform="translate(${x} ${y})">${p}</g>`;
+}
+$("art").innerHTML = `<defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="108">
+  <stop offset="0" stop-color="#1d0736"/><stop offset=".55" stop-color="#6b32b8"/><stop offset="1" stop-color="#a980ee"/>
+  </radialGradient></defs>
+  <path class="stem" d="M200 460Q190 320 255 190M200 460Q180 360 105 310M200 460Q170 260 145 130"/>`
+  + lily(145,130,.9,1) + lily(105,315,.85,1.7) + lily(260,215,1.2,2.4);
+
+$("gift").onclick = () => { rain(40); go("s4"); };
+$("read").onclick = () => {
+  go("s5");
+  const chars = Array.from(LETTER);
+  let i = 0;
+  $("paper").textContent = "";
+  (function type(){
+    $("paper").textContent += chars[i++] || "";
+    if (i < chars.length) setTimeout(type, 45); else rain(30);
+  })();
+};
+</script>
+</body>
+</html>
